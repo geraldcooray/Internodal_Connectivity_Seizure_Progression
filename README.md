@@ -237,5 +237,8 @@ of qualified clinicians using validated methods.
 
 ## License
 
-Released under the MIT License; see [LICENSE](LICENSE). The software is provided "as
-is", without warranty of any kind.
+Released under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0);
+see [LICENSE](LICENSE). The code may be used, changed and shared for noncommercial
+purposes, such as academic research, teaching and personal study. Commercial use is not
+permitted; for commercial use, contact the author. The software is provided "as is",
+without warranty of any kind.
