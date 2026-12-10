@@ -4,8 +4,8 @@ Code for the simulation studies in
 
 > G. K. Cooray, *Estimation of Internodal Connectivity from Seizure Progression*.
 
-and its Bayesian extension (variational mean-field and full-covariance posteriors over
-the couplings).
+including the Bayesian estimation of the couplings (variational mean-field and
+full-covariance posteriors; Section 4 and Appendix A of the paper).
 
 > **For research use only. Not for clinical use.** See [Disclaimer](#disclaimer).
 
@@ -18,7 +18,7 @@ is a convex problem that separates into one multinomial logistic regression per 
 channel.
 
 The repository contains the model, the simulation of seizure recordings and the
-estimation of the couplings, and reproduces all simulation results of the paper. It
+estimation of the couplings, and reproduces the simulation results of the paper. It
 contains no patient data. The patient recordings analysed in the paper are not shared,
 to protect patient confidentiality.
 
@@ -34,7 +34,7 @@ to protect patient confidentiality.
 | `bayesian_estimation.py` | Variational Bayesian estimation of `W` under a Gaussian prior: mean-field (factorised) posterior and full-covariance posterior (one Gaussian per target channel), with 2-D Gauss–Hermite quadrature for the softmax expectations. Also returns the point (MAP) estimate under the same prior. |
 | `run_bayes_study.py` | Simulates seizures from one network and estimates `W` with the point estimate and both posteriors on the same data; scores coverage, calibration, RMSE, edge AUC and SOZ identification, and plots the posteriors. |
 | `plot_bayes_summary.py` | Collects the results of `run_bayes_study.py` into a summary table and the N = 40 summary figure. |
-| `run_all_bayes.sh` | Runs every Bayesian simulation reported in the Bayesian paper. |
+| `run_all_bayes.sh` | Runs the Bayesian simulations of Appendix A (Table A.1, Figures A.2 and A.3). |
 
 In the code the three states are the integers `ALPHA = 0` (σ_b, baseline), `BETA = 1`
 (σ_s, seizure) and `GAMMA = 2` (σ_p, postictal).
@@ -109,12 +109,17 @@ the couplings between channels and 10 on the diagonal blocks):
 | mean-field posterior | a factorised Gaussian: a mean and an sd for every coupling |
 | full-covariance posterior | one Gaussian per target channel, with the correlations between its incoming couplings |
 
-| command | case |
-|---|---|
-| `POTTS_N=20 BAYES_NSZ=20,50 python3 run_bayes_study.py` | feed-forward, N = 20, 20 and 50 seizures |
-| `POTTS_N=40 BAYES_NSZ=50 python3 run_bayes_study.py` | feed-forward, N = 40, 50 seizures |
-| `POTTS_N=40 POTTS_NET=threenetworks BAYES_NSZ=50,100,200 python3 run_bayes_study.py` | three networks, N = 40, 50, 100 and 200 seizures |
-| `python3 plot_bayes_summary.py` | summary table and figure |
+| command | case | paper |
+|---|---|---|
+| `POTTS_N=20 BAYES_NSZ=20,50 python3 run_bayes_study.py` | feed-forward, N = 20, 20 and 50 seizures | Table A.1 |
+| `POTTS_N=40 BAYES_NSZ=50 python3 run_bayes_study.py` | feed-forward, N = 40, 50 seizures | Section 5 (Bayesian inversion); Table A.1; Figure A.2 |
+| `POTTS_N=40 POTTS_NET=threenetworks BAYES_NSZ=50,100,200 python3 run_bayes_study.py` | three networks, N = 40, 50, 100 and 200 seizures | Section 5 (Bayesian inversion); Table A.1; Figure A.3 (50 seizures) |
+| `python3 plot_bayes_summary.py` | summary table and figure | Table A.1 |
+
+Figure A.2 is `results/N40/bayes_sz50/fullcov_state_blocks.png` and Figure A.3 is
+`results/N40_threenetworks/bayes_sz50/fullcov_state_blocks.png`. Figure 3 (prior and
+posterior networks) and the three-network run with 500 seizures are not yet included;
+the 500-seizure case can be run with `BAYES_NSZ=500`, but it is slow.
 
 Additional variables: `BAYES_JOBS` (parallel processes, default all cores) and
 `BAYES_METHODS` (a subset of `point,meanfield,fullcov`; the point estimate is computed
@@ -140,7 +145,7 @@ calibrated), RMSE, edge AUC (from ‖μ_ij‖ and from the posterior z-score Σ(
 whether the two channels with the largest seizure-onset coupling W_ii^{σ_s σ_b} are the
 SOZ. The data are simulated from a generator seeded with 2026 + 100 N + n (+1 for the
 three-network model), and both posteriors start from the prior, so the runs reproduce
-the numbers of the Bayesian paper. For example, for N = 20 with 20 seizures the 95%
+the numbers in Section 5 and Table A.1 of the paper. For example, for N = 20 with 20 seizures the 95%
 coverage is 0.73 for the mean-field and 0.95 for the full-covariance posterior.
 
 Note that the point estimate here is not quite the estimate of the sample-size study

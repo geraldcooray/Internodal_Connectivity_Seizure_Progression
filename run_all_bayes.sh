@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Point estimate, mean-field and full-covariance posteriors on the simulated data of the
-# Bayesian paper. Results go to ./results/<network>/bayes_sz<n>/ and ./results/bayes_summary*.
+# paper (Section 5, Appendix A). Results go to ./results/<network>/bayes_sz<n>/ and ./results/bayes_summary*.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=${PYTHON:-python3}

@@ -12,7 +12,7 @@ For one ground-truth network and one or more numbers of seizures, this script
      edges, non-edges): coverage of the 95% credible intervals and median |z| (posteriors
      only), RMSE of the estimate, AUC for edge detection and identification of the seizure
      onset zone (SOZ);
-  4. writes the figures of the Bayesian paper for this case.
+  4. writes the figures of Appendix A of the paper for this case.
 
 Unlike run_potts_sample_size.py, channels that never leave baseline are not removed: the
 posterior keeps their couplings at the prior.
@@ -34,7 +34,7 @@ Outputs, per number of seizures n, in ./results/N<channels>[_<network>]/bayes_sz
     bayes_results.npz             data, truth and all three estimates (incl. covariances)
 
 The data are simulated from a generator seeded with 2026 + 100 N + n (+1 for multi-network
-models), so the runs reproduce the data and results of the Bayesian paper.
+models), so the runs reproduce the data and results of Section 5 and Appendix A of the paper.
 """
 
 import json
