@@ -54,7 +54,8 @@ def main():
                               + [fmt(r.get(k)) for k in COLUMNS]) + "\n")
     print((RESULTS / "bayes_summary.txt").read_text())
 
-    n40 = [r for r in rows if r["N"] == 40 and r["network"] in ("threenetworks", "feedforward")]
+    n40 = [r for r in rows if r["N"] == 40 and r["network"] in ("threenetworks", "feedforward")
+           and r["n_seizures"] <= 200]
     if not n40:
         return
     panels = [("cover95", "95% coverage (all free entries)", 0.95),

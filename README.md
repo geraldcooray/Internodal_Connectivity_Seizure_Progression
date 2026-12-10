@@ -34,7 +34,8 @@ to protect patient confidentiality.
 | `bayesian_estimation.py` | Variational Bayesian estimation of `W` under a Gaussian prior: mean-field (factorised) posterior and full-covariance posterior (one Gaussian per target channel), with 2-D Gauss–Hermite quadrature for the softmax expectations. Also returns the point (MAP) estimate under the same prior. |
 | `run_bayes_study.py` | Simulates seizures from one network and estimates `W` with the point estimate and both posteriors on the same data; scores coverage, calibration, RMSE, edge AUC and SOZ identification, and plots the posteriors. |
 | `plot_bayes_summary.py` | Collects the results of `run_bayes_study.py` into a summary table and the N = 40 summary figure. |
-| `run_all_bayes.sh` | Runs the Bayesian simulations of Appendix A (Table A.1, Figures A.2 and A.3). |
+| `plot_prior_posterior_network.py` | Figure 3: prior and posterior networks of the seizure couplings, against the ground truth. |
+| `run_all_bayes.sh` | Runs the Bayesian simulations of the paper (Section 5, Figure 3; Appendix A: Table A.1, Figures A.2 and A.3). |
 
 In the code the three states are the integers `ALPHA = 0` (σ_b, baseline), `BETA = 1`
 (σ_s, seizure) and `GAMMA = 2` (σ_p, postictal).
@@ -114,12 +115,15 @@ the couplings between channels and 10 on the diagonal blocks):
 | `POTTS_N=20 BAYES_NSZ=20,50 python3 run_bayes_study.py` | feed-forward, N = 20, 20 and 50 seizures | Table A.1 |
 | `POTTS_N=40 BAYES_NSZ=50 python3 run_bayes_study.py` | feed-forward, N = 40, 50 seizures | Section 5 (Bayesian inversion); Table A.1; Figure A.2 |
 | `POTTS_N=40 POTTS_NET=threenetworks BAYES_NSZ=50,100,200 python3 run_bayes_study.py` | three networks, N = 40, 50, 100 and 200 seizures | Section 5 (Bayesian inversion); Table A.1; Figure A.3 (50 seizures) |
+| `POTTS_N=40 POTTS_NET=threenetworks BAYES_NSZ=500 python3 run_bayes_study.py` | three networks, N = 40, 500 seizures | Section 5 (Bayesian inversion); Figure 3 |
 | `python3 plot_bayes_summary.py` | summary table and figure | Table A.1 |
+| `python3 plot_prior_posterior_network.py` | prior and posterior networks | Figure 3 |
 
 Figure A.2 is `results/N40/bayes_sz50/fullcov_state_blocks.png` and Figure A.3 is
-`results/N40_threenetworks/bayes_sz50/fullcov_state_blocks.png`. Figure 3 (prior and
-posterior networks) and the three-network run with 500 seizures are not yet included;
-the 500-seizure case can be run with `BAYES_NSZ=500`, but it is slow.
+`results/N40_threenetworks/bayes_sz50/fullcov_state_blocks.png`. Figure 3 is
+`results/prior_posterior_network.png`; its rows are the feed-forward network with 50
+seizures and the three networks with 50, 200 and 500 seizures, and rows whose results
+are missing are left out.
 
 Additional variables: `BAYES_JOBS` (parallel processes, default all cores) and
 `BAYES_METHODS` (a subset of `point,meanfield,fullcov`; the point estimate is computed
@@ -155,8 +159,9 @@ the prior.
 
 Run times on a 10-core laptop (mean-field, which includes the point estimate / full
 covariance): N = 20 with 20 and 50 seizures, under 1.5 min each; N = 40 feed-forward with
-50 seizures, 4 / 6 min; three networks with 50, 100 and 200 seizures, 2–7 / 2–12 min. The
-whole of `run_all_bayes.sh` takes about an hour.
+50 seizures, 4 / 6 min; three networks with 50, 100 and 200 seizures, 2–7 / 2–12 min;
+three networks with 500 seizures, about 1 h / 2 h. The whole of `run_all_bayes.sh` takes
+about 4 hours, most of it for the 500-seizure case.
 
 ## Networks
 
