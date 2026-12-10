@@ -68,10 +68,10 @@ This runs `run_simulation_study.py` for each network of the paper:
 | command | network | paper |
 |---|---|---|
 | `POTTS_N=10 python3 run_simulation_study.py` | feed-forward, N = 10 | Tables 1 and 2 |
-| `POTTS_N=20 python3 run_simulation_study.py` | feed-forward, N = 20 | Figures 1, 2 and A.1; Tables 1 and 2 |
-| `POTTS_N=40 python3 run_simulation_study.py` | feed-forward, N = 40 | Figures A.2–A.4; Tables 1 and 2 |
-| `POTTS_N=40 POTTS_NET=threenetworks python3 run_simulation_study.py` | three networks, N = 40 | Figures A.5–A.7; Tables 1 and 2 |
-| `POTTS_N=40 POTTS_NET=threenetworks POTTS_NSZ=100,200 python3 run_simulation_study.py` | three networks, 100 and 200 seizures | Figure A.8 |
+| `POTTS_N=20 python3 run_simulation_study.py` | feed-forward, N = 20 | Figures 1, 2 and B.1; Tables 1 and 2 |
+| `POTTS_N=40 python3 run_simulation_study.py` | feed-forward, N = 40 | Figures B.2–B.4; Tables 1 and 2 |
+| `POTTS_N=40 POTTS_NET=threenetworks python3 run_simulation_study.py` | three networks, N = 40 | Figures B.5–B.7; Tables 1 and 2 |
+| `POTTS_N=40 POTTS_NET=threenetworks POTTS_NSZ=100,200 python3 run_simulation_study.py` | three networks, 100 and 200 seizures | Figure B.8 |
 
 Each run writes to `./results/N<channels>[_<network>]/` (the last one to its subfolder
 `seizures_100_200/`):
